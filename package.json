@@ -1,0 +1,40 @@
+{
+  "name": "antd-pro-components-vue3",
+  "version": "0.1.0",
+  "description": "Vue 3 + TypeScript ProForm and ProTable components for ant-design-vue 3",
+  "private": false,
+  "license": "MIT",
+  "author": "",
+  "keywords": ["vue3", "vue", "ant-design-vue", "pro-table", "pro-form", "component-library"],
+  "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/antd-pro-components-vue3.umd.cjs",
+  "module": "./dist/antd-pro-components-vue3.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/antd-pro-components-vue3.js",
+      "require": "./dist/antd-pro-components-vue3.umd.cjs"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "build": "vite build && npm run build:types",
+    "build:types": "vue-tsc --declaration --emitDeclarationOnly --outDir dist/types",
+    "prepublishOnly": "npm run build",
+    "publish:latest": "npm publish --access public",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "ant-design-vue": "^3.2.20",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "ant-design-vue": "^3.2.20",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0",
+    "vue": "^3.4.21",
+    "vue-tsc": "^2.0.6"
+  }
+}
